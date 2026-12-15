@@ -2,8 +2,8 @@ package fuzs.combatnouveau.common.handler;
 
 import fuzs.combatnouveau.common.CombatNouveau;
 import fuzs.combatnouveau.common.config.CommonConfig;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -19,17 +19,15 @@ public final class ModifyEnchantmentsHandler {
         // NO-OP
     }
 
-    public static boolean modifyEnchantment(ResourceKey<Enchantment> key, Enchantment.Builder builder, RegistryOps.RegistryInfoLookup lookup) {
+    public static void onModifyEnchantment(ResourceKey<Enchantment> key, Enchantment.Builder builder, HolderGetter.Provider lookup) {
         if (key == Enchantments.SWEEPING_EDGE) {
-            return modifySweepingEdge(builder);
-        } else {
-            return false;
+            modifySweepingEdge(builder);
         }
     }
 
-    private static boolean modifySweepingEdge(Enchantment.Builder builder) {
+    private static void modifySweepingEdge(Enchantment.Builder builder) {
         if (!CombatNouveau.CONFIG.get(CommonConfig.class).halfSweepingDamage) {
-            return false;
+            return;
         }
 
         // Halve the sweeping damage to 0.5 per level instead of the vanilla 1.0 per level.
@@ -40,6 +38,5 @@ public final class ModifyEnchantmentsHandler {
                         new LevelBasedValue.Fraction(LevelBasedValue.perLevel(0.5F),
                                 LevelBasedValue.perLevel(2.0F, 1.0F)),
                         AttributeModifier.Operation.ADD_VALUE));
-        return true;
     }
 }

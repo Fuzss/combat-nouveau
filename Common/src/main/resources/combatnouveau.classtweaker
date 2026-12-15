@@ -1,14 +1,11 @@
 classTweaker    v2  official
+accessible  method  net/minecraft/client/multiplayer/MultiPlayerGameMode    ensureHasSentCarriedItem    ()V
 accessible  method  net/minecraft/client/multiplayer/MultiPlayerGameMode    startPrediction (Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/multiplayer/prediction/PredictiveAction;)V
-accessible  method  net/minecraft/world/entity/player/Player    getEnchantedDamage  (Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/damagesource/DamageSource;)F
 accessible  method  net/minecraft/server/level/ServerPlayer getEnchantedDamage  (Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/damagesource/DamageSource;)F
 accessible  field   net/minecraft/world/entity/player/Player    lastItemInMainHand  Lnet/minecraft/world/item/ItemStack;
-accessible  method  net/minecraft/client/multiplayer/MultiPlayerGameMode    ensureHasSentCarriedItem    ()V
-accessible	method	net/minecraft/world/entity/player/Player	createAttackSource	(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/damagesource/DamageSource;
-accessible	method	net/minecraft/world/entity/player/Player	baseDamageScaleFactor	()F
-accessible	method	net/minecraft/world/entity/player/Player	canCriticalAttack	(Lnet/minecraft/world/entity/Entity;)Z
-accessible	method	net/minecraft/world/entity/player/Player	isSweepAttack	(ZZZ)Z
-accessible  field   net/minecraft/world/item/enchantment/Enchantment$Builder    effectMapBuilder    Lnet/minecraft/core/component/DataComponentMap$Builder;
+accessible  method  net/minecraft/world/entity/player/Player    baseDamageScaleFactor   ()F
+accessible  method  net/minecraft/world/entity/player/Player    canCriticalAttack   (Lnet/minecraft/world/entity/Entity;)Z
+accessible  method  net/minecraft/world/entity/player/Player    createAttackSource  (Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/damagesource/DamageSource;
+accessible  method  net/minecraft/world/entity/player/Player    getEnchantedDamage  (Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/damagesource/DamageSource;)F
+accessible  method  net/minecraft/world/entity/player/Player    isSweepAttack   (ZZZ)Z
 accessible  method  net/minecraft/world/item/enchantment/Enchantment$Builder    getEffectsList  (Lnet/minecraft/core/component/DataComponentType;)Ljava/util/List;
-accessible  class   net/minecraft/resources/RegistryLoadTask$PendingRegistration
-accessible  method  net/minecraft/resources/RegistryLoadTask$PendingRegistration    <init>  (Lnet/minecraft/resources/ResourceKey;Lcom/mojang/datafixers/util/Either;Lnet/minecraft/core/RegistrationInfo;)V

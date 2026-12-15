@@ -6,7 +6,6 @@ import fuzs.combatnouveau.common.config.ServerConfig;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.event.v1.data.MutableFloat;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -56,7 +55,7 @@ public class CombatTestHandler {
                 }
                 knockBackStrength = (blockingEntity.getUseItem().getUseDuration(blockingEntity)
                         - blockingEntity.getUseItemRemainingTicks()) / (double) variableShieldKnockbackDelay;
-                knockBackStrength = 1.0 - Mth.clamp(knockBackStrength, 0.0, 1.0);
+                knockBackStrength = 1.0 - Math.clamp(knockBackStrength, 0.0, 1.0);
                 knockBackStrength += 0.5;
             } else {
                 knockBackStrength = 0.5;

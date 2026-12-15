@@ -6,6 +6,7 @@ import fuzs.combatnouveau.common.config.ServerConfig;
 import fuzs.combatnouveau.common.handler.ClassicCombatHandler;
 import fuzs.combatnouveau.common.handler.CombatTestHandler;
 import fuzs.combatnouveau.common.handler.ItemComponentsHandler;
+import fuzs.combatnouveau.common.handler.ModifyEnchantmentsHandler;
 import fuzs.combatnouveau.common.network.client.ServerboundSweepAttackMessage;
 import fuzs.combatnouveau.common.network.client.ServerboundSwingArmMessage;
 import fuzs.puzzleslib.common.api.config.v3.ConfigHolder;
@@ -18,6 +19,7 @@ import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingHurtCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.LivingKnockBackCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.living.ShieldBlockCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.player.PlayerTickEvents;
+import fuzs.puzzleslib.common.api.event.v1.server.ModifyEnchantmentsCallback;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -45,6 +47,7 @@ public class CombatNouveau implements ModConstructor {
         PlayerTickEvents.START.register(CombatTestHandler::onStartPlayerTick);
         LivingHurtCallback.EVENT.register(CombatTestHandler::onLivingHurt);
         ShieldBlockCallback.EVENT.register(CombatTestHandler::onShieldBlock);
+        ModifyEnchantmentsCallback.EVENT.register(ModifyEnchantmentsHandler::onModifyEnchantment);
     }
 
     @Override

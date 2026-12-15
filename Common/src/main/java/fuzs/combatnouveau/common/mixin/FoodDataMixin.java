@@ -42,7 +42,7 @@ abstract class FoodDataMixin {
         }
 
         boolean naturalRegen = level.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
-        if (naturalRegen && this.foodLevel > 6 && player.isHurt()) {
+        if (naturalRegen && this.foodLevel > 6 && player.canHealNaturally()) {
             ++this.tickTimer;
             if (this.tickTimer >= 40) {
                 player.heal(1.0F);
